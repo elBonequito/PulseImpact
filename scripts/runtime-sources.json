@@ -1,0 +1,13 @@
+[
+  "scripts/serafim/first-form.js",
+  "scripts/serafim/revealed.js",
+  "scripts/serafim/ascended.js",
+  "scripts/player/death.js",
+  "scripts/dialogue/radio-data.js",
+  "scripts/game.js",
+  "scripts/ui/codec.js",
+  "scripts/ui/hud.js",
+  "scripts/cinematics/launch.js",
+  "scripts/ui/phase-tools.js",
+  "scripts/bootstrap.js"
+]

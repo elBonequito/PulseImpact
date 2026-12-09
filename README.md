@@ -1,4 +1,4 @@
-# Pulse Impact — v75
+# Pulse Impact — v76
 
 Abra `index.html` para iniciar o jogo, como nas versões anteriores. Extraia o ZIP completo antes de abrir. A v73 refaz a transformação: duas asas se abrem e revelam o rosto; o cetro gira e evolui. A segunda fase tem frequência ofensiva programada aproximadamente 3× maior que a primeira.
 
@@ -40,3 +40,7 @@ Rosto mais assustador aplicado à abertura das asas e às poses de combate: fei�
 ## Comunicação v75
 
 Conversa de 01:11 a 01:50 com retrato original do piloto, frequência e painel de sinal desconhecido. Para conferir sem jogar, abra `previews/codec.html`. Os novos atalhos estão no seletor de fases do jogo. Detalhes e verificações em `docs/codec-v75.md`.
+
+## Menu v76
+
+Botões Iniciar, Controles e Áudio presentes no HTML desde a abertura. Inicialização em `scripts/ui/menu-entry.js`. O jogo carrega o arquivo gerado `scripts/runtime.js`, reunindo os componentes na ordem de `scripts/runtime-sources.json`. Os arquivos separados continuam como fontes editáveis. Ao alterar um componente, execute `node tools/build-runtime.cjs`. O Codec e as prévias estão preservados. Extraia este ZIP em uma pasta nova para usar a versão completa.

@@ -1,1 +1,1 @@
-showMenu('home');
+window.PulseMenu.ready();

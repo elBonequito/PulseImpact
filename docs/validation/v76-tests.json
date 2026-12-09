@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Home menu contains three working buttons",
+    "passed": true
+  },
+  {
+    "name": "Menu buttons exist before JavaScript loads",
+    "passed": true
+  },
+  {
+    "name": "Original dialogue and timing unchanged",
+    "passed": true
+  },
+  {
+    "name": "Correct speakers and connection boundaries",
+    "passed": true
+  },
+  {
+    "name": "Pilot artwork preserved exactly",
+    "passed": true
+  },
+  {
+    "name": "Unknown panel has no character image",
+    "passed": true
+  },
+  {
+    "name": "Paused time and backward seek reconstruct identical state",
+    "passed": true
+  },
+  {
+    "name": "Rendering preserves gameplay state and audio time",
+    "passed": true
+  },
+  {
+    "name": "Test shortcuts exist and are sorted",
+    "passed": true
+  },
+  {
+    "name": "Nave controlável durante a comunicação",
+    "passed": true
+  }
+]
