@@ -1,14 +1,14 @@
-# Pulse Impact — v72
+# Pulse Impact — v75
 
-Abra `index.html` para iniciar o jogo, como nas versões anteriores. Extraia o ZIP completo antes de abrir. A v72 reorganiza os arquivos da v71 e atualiza os caminhos; os padrões de combate e os tempos permanecem iguais.
+Abra `index.html` para iniciar o jogo, como nas versões anteriores. Extraia o ZIP completo antes de abrir. A v73 refaz a transformação: duas asas se abrem e revelam o rosto; o cetro gira e evolui. A segunda fase tem frequência ofensiva programada aproximadamente 3× maior que a primeira.
 
 ## Onde encontrar cada sistema
 
 | Parte | Código | Imagens e animações |
 |---|---|---|
 | Serafim — primeira forma | `scripts/serafim/first-form.js` | `art/serafim/base/` |
-| Serafim — segunda forma | `scripts/serafim/ascended.js` | `art/serafim/ascended/` |
-| Transformação do Serafim | `scripts/game.js` | `art/serafim/transformation/` |
+| Serafim — segunda forma | `scripts/serafim/ascended.js` | `art/serafim/revealed/` (corpo/arma), `art/serafim/ascended/` (drones) |
+| Transformação do Serafim | `scripts/serafim/revealed.js` | `art/serafim/revealed/` |
 | Drones da primeira forma | `scripts/serafim/first-form.js` e `scripts/game.js` | `art/serafim/drones/` |
 | Abertura / embarque (launch) | `scripts/cinematics/launch.js` | `art/cinematics/launch/` |
 | Mortes da nave | `scripts/player/death.js` | `art/player/deaths/` |
@@ -30,13 +30,13 @@ Abra `index.html` para iniciar o jogo, como nas versões anteriores. Extraia o Z
 
 Os caminhos de imagens e sons nos scripts são relativos a `index.html`. As imagens do CSS são relativas a `styles/game.css`. A prévia das mortes usa a raiz do jogo como base. Não mova apenas um arquivo isolado sem ajustar suas referências.
 
-## Verificações da organização
+## Transformação e testes
 
-- 87 arquivos binários (imagens, sons, fonte e GIFs) preservados byte a byte.
-- Todos os scripts do jogo carregados na ordem original em ambiente de validação Canvas.
-- Caminhos de imagens e sons do runtime, HTML e CSS conferidos.
-- Abertura, combate e prévia independente das mortes renderizados.
-- Os 11 testes da segunda forma passaram novamente.
-- Sintaxe dos scripts e integridade do ZIP verificadas.
+Consulte `docs/validation-v73.md` para tempos, frequência ofensiva, sprites, âncoras e verificações. O modo de vida infinita continua ativo. Os atalhos no seletor de fases foram atualizados.
 
-A validação usa Canvas; não substitui uma partida de conferência no navegador.
+## Visual v74
+Rosto mais assustador aplicado à abertura das asas e às poses de combate: feições cadavéricas, órbitas escuras, pupilas brancas e boca aberta. Mesmos recortes de 4×2 quadros, alpha preservado. Scripts de combate e animação idênticos à v73; frequência ofensiva 3× mantida.
+
+## Comunicação v75
+
+Conversa de 01:11 a 01:50 com retrato original do piloto, frequência e painel de sinal desconhecido. Para conferir sem jogar, abra `previews/codec.html`. Os novos atalhos estão no seletor de fases do jogo. Detalhes e verificações em `docs/codec-v75.md`.

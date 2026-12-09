@@ -1,0 +1,42 @@
+[
+  {
+    "name": "No attacks in transformation or after 05:04",
+    "status": "PASS"
+  },
+  {
+    "name": "Original scale and continuous position at transformation boundaries",
+    "status": "PASS"
+  },
+  {
+    "name": "Measured 3x offensive event rate and isolated introductions",
+    "status": "PASS"
+  },
+  {
+    "name": "Staff grip remains attached and spin finishes continuously",
+    "status": "PASS"
+  },
+  {
+    "name": "Beam locks after tracking and starts at rendered jewel",
+    "status": "PASS"
+  },
+  {
+    "name": "Drones die after three hits; destruction and shot cancellation work",
+    "status": "PASS"
+  },
+  {
+    "name": "Every pulse uses the same safe gap for visual and collision",
+    "status": "PASS"
+  },
+  {
+    "name": "No duplicate emissions on repeated time; seek clears caches",
+    "status": "PASS"
+  },
+  {
+    "name": "Infinite life preserved",
+    "status": "PASS"
+  },
+  {
+    "name": "Full second phase finite state at 60 Hz",
+    "status": "PASS"
+  }
+]

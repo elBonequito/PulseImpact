@@ -1,0 +1,87 @@
+{
+  "version": 74,
+  "wingCount": 6,
+  "bodySizeInGame": 256,
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "sourceWidth": 1774,
+    "sourceHeight": 887,
+    "cellWidth": 443.5,
+    "cellHeight": 443.5
+  },
+  "opening.png": {
+    "headCovered": [
+      0,
+      1
+    ],
+    "headOpening": [
+      2,
+      3,
+      4
+    ],
+    "faceRevealed": [
+      5,
+      6,
+      7
+    ],
+    "begin": 210,
+    "fullyOpen": 236,
+    "combatStart": 240
+  },
+  "combat.png": {
+    "idle": 0,
+    "featherPreparation": 1,
+    "featherRelease": 2,
+    "recovery": 3,
+    "pulsePreparation": 4,
+    "pulseRelease": 5,
+    "beamPreparation": 6,
+    "beamRecovery": 7,
+    "faceVisibleInAllFrames": true
+  },
+  "arm-staff.png": {
+    "armFrames": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "originalStaff": 4,
+    "intermediateStaff": 5,
+    "transformedStaff": 6,
+    "chargedStaff": 7,
+    "armPivot": [
+      0.85,
+      0.09
+    ],
+    "hand": [
+      0.27,
+      0.79
+    ],
+    "weaponGrip": [
+      0.5,
+      0.67
+    ],
+    "weaponJewel": [
+      0.5,
+      0.205
+    ],
+    "shoulderInBodyPixels": [
+      185,
+      177
+    ],
+    "armRenderSizeInBodyPixels": 100,
+    "weaponRenderSizeInBodyPixels": 174,
+    "spinTurns": 3
+  },
+  "offense": {
+    "firstFormEvents": 123,
+    "firstFormSeconds": 35,
+    "secondFormScheduledEvents": 675,
+    "secondFormSeconds": 64,
+    "frequencyRatio": 3.0011432926829267,
+    "assumption": "Drones remain alive; destruction cancels subsequent emissions."
+  },
+  "faceStyle": "Skeletal supernatural horror: hollow sockets, white pupils, black screaming mouth."
+}

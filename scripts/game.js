@@ -354,7 +354,7 @@ if (inv <= 0 && !enteringSingularity) {
   const beam = hazards?.beam;
   const serafimHit = beam?.live && serafimBeamHitsShip(beam)
     ? {x: beam.x, y: beam.y}
-    : ascendedPulseHitsShip(hazards?.pulse) ? {x:ship.x,y:ship.y}
+    : (hazards?.pulses||[]).some(ascendedPulseHitsShip) ? {x:ship.x,y:ship.y}
     : hazards && [...hazards.waves, ...hazards.drones, ...hazards.shots].find(object =>
       (hazards.waves.includes(object)||object.ascended?featherTouchesShip(object):shipTouches(object.x, object.y, object.radius))
     );
@@ -1015,8 +1015,9 @@ const serafimBeamArt = loadArt('art/serafim/base/serafim-raio.png');
 function serafimPosition(time) {
   const age = Math.max(0, time - SERAFIM_REVEAL_END);
   if (time >= 210) {
-    const progress = smooth(210, 240, time), size = 256 + 76 * progress;
-    return {x: 824 - 32 * progress - size / 2, y: 213 + Math.sin(time * 2.4) * 3 - size / 2, scale: size / 444};
+    const entryY=serafimPose.y+smooth(0,1,210-SERAFIM_REVEAL_END)*38*Math.sin((210-SERAFIM_REVEAL_END)*Math.PI/3);
+    const blend=smooth(210,214,time),y=entryY*(1-blend)+(serafimPose.y+Math.sin(time*2.4)*3)*blend;
+    return {...serafimPose,y};
   }
   return {...serafimPose, y: serafimPose.y + smooth(0, 1, age) * 38 * Math.sin(age * Math.PI / 3)};
 }
@@ -1097,41 +1098,9 @@ function serafimIdleFrame(time) {
   return Math.floor(Math.max(0, time - SERAFIM_REVEAL_END) * 8) % 8;
 }
 const serafimEntranceArt = loadArt('art/serafim/base/serafim-abertura.png');
-const serafimAscendedArt = loadArt('art/serafim/transformation/serafim-ascensao.png');
+initRevealedArt();
 initAscendedArt();
-function drawAscendedSerafim(time, state) {
-  const ctx = serafimLayer;
-  const progress = Math.max(0, Math.min(1, (time - SERAFIM.transformStart) / 30));
-  const transforming = time < SERAFIM.transformEnd;
-  const stage = progress * 4;
-  const size = 256 + 76 * smooth(0, 1, progress);
-  const cx = 824 - 32 * progress, cy = 213 + Math.sin(time * 2.4) * 3;
-  const drawCell = (index, alpha) => {
-    ctx.globalAlpha = alpha;
-    const cw = serafimAscendedArt.naturalWidth / 4, ch = serafimAscendedArt.naturalHeight / 2;
-    ctx.drawImage(serafimAscendedArt, (index % 4) * cw, Math.floor(index / 4) * ch,
-      cw, ch, cx - size / 2, cy - size / 2, size, size);
-  };
-  ctx.save();
-  if (transforming) {
-    // Continuous crossfade between transformation drawings; no idle freeze.
-    const index = Math.min(3, Math.floor(stage)), mix = stage - index;
-    drawCell(index, 1); drawCell(index + 1, mix);
-    ctx.globalAlpha = .2 + .15 * Math.sin(time * 4) ** 2;
-    ctx.strokeStyle = '#d6b4ff'; ctx.lineWidth = 2;
-    for (let ring = 0; ring < 2; ring++) {
-      ctx.beginPath(); ctx.ellipse(cx, cy, size * (.35 + ring * .08), size * .17,
-        time * .4 * (ring ? 1 : -1), 0, Math.PI * 2); ctx.stroke();
-    }
-    ctx.globalAlpha = .8;
-    for (let i = 0; i < 24; i++) {
-      const angle = i * 2.399 + time * .7, radius = 25 + ((i * 17 + time * 34) % 125);
-      ctx.fillStyle = i % 2 ? '#fff2cb' : '#bd7cff';
-      ctx.fillRect(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius, 2, 2);
-    }
-  } else drawCell(4 + Math.floor((time - 240) * 6) % 4, 1);
-  ctx.restore();
-}
+function drawAscendedSerafim(time,state){drawRevealed(time,state);}
 
 
 function drawSerafim(time) {
@@ -1152,7 +1121,7 @@ function drawSerafim(time) {
   if(time >= 240){drawAscendedCombat(time,state);return;}
   const frame = serafimIdleFrame(time);
   serafimLayer.save();
-  if (time >= SERAFIM.transformStart && loadedArt(serafimAscendedArt)) {
+  if (time >= SERAFIM.transformStart && loadedArt(revealedArt.opening)) {
     drawAscendedSerafim(time, state);
   } else if (state.arm && loadedArt(serafimBodyArt) && loadedArt(serafimArmArt)) {
     const {x, y, scale} = state.pose;
@@ -1270,14 +1239,7 @@ drawShipPulse(dropPulse, audio.currentTime);
 drawShipPulse(pulseVisual, audio.currentTime);
 drawHud();drawHud(serafimLayer);
 if(phase>.6&&!(audio.currentTime>=162&&audio.currentTime<176)&&!bossMode&&!(audio.currentTime>=304&&audio.currentTime<307)){g.fillStyle=dark;g.fillRect(300,185,420,70);g.fillStyle=bg;g.textAlign='center';g.font='bold 23px "Pulse Serif", serif';g.fillText('SETOR '+level+' / '+names[(level-1)%5]+' / '+drive.toFixed(1)+'×',510,228);g.textAlign='left'}g.fillStyle=dark;g.font='12px "Pulse Serif", serif';g.fillText('BASS / 20–160 Hz',18,466);g.strokeStyle=dark;g.strokeRect(158,456,125,8);g.fillRect(160,458,121*energy,4);g.fillText('WARP '+drive.toFixed(1)+'×',800,466);
-const palette=smooth(166,173,audio.currentTime)*(1-smooth(304,309,audio.currentTime));canvas.style.filter='invert('+palette+')';g.fillStyle='#26371d0a';for(let y=0;y<480;y+=4)g.fillRect(0,y,960,1);}
-const RADIO_START = 71, RADIO_END = 110;
-const radioLines = [
-  [71, false, 'Aqui é o piloto da nave. Estou captando um sinal. Quem está falando?'],
-  [82, true, 'Você está entrando em um território onde humanos não podem entrar.'],
-  [94, false, 'Quem é você?'],
-  [100, true, 'Retorne enquanto ainda pode.']
-];
+const palette=smooth(166,173,audio.currentTime)*(1-smooth(304,309,audio.currentTime));canvas.style.filter='invert('+palette+')';g.fillStyle='#26371d0a';for(let y=0;y<480;y+=4)g.fillRect(0,y,960,1);if(!death)drawRadio();}
 let radioLine = -1, radioOpen = false;
 function stopRadio() {
   pulseSound.pause();
@@ -1311,46 +1273,7 @@ function updateRadio() {
   radioOpen = active;
   radioLine = line;
 }
-function drawRadio() {
-  if (radioLine < 0) return;
-  const [, unknown, words] = radioLines[radioLine];
-  g.save();
-  g.translate(18, 346);
-  g.fillStyle = '#14231e'; g.fillRect(0, 0, 446, 100);
-  g.strokeStyle = '#a6bb84'; g.strokeRect(.5, .5, 445, 99);
-  g.fillStyle = '#354b3b'; g.fillRect(8, 8, 82, 84);
-  // Original portraits drawn on a pixel grid.
-  const portrait = unknown ? [
-    '...####...', '..######..', '.########.', '.##....##.', '.#.o..o.#.',
-    '.##....##.', '..######..', '...####...', '..######..', '.########.'
-  ] : [
-    '..######..', '.########.', '##oooooo##', '#oooooooo#', '#o#oo#ooo#',
-    '#oooooooo#', '##oo##oo##', '.##oooo##.', '..######..', '##########'
-  ];
-  portrait.forEach((row, y) => [...row].forEach((pixel, x) => {
-    if (pixel === '.') return;
-    g.fillStyle = pixel === '#' ? '#829b76' : '#d1dfab';
-    g.fillRect(19 + x * 6, 20 + y * 6, 6, 6);
-  }));
-  if (unknown) {
-    g.fillStyle = '#14231e';
-    for (let y = 12; y < 90; y += 5) g.fillRect(9, y, 80, 1);
-    g.fillStyle = '#b7c896';
-    g.fillRect(9, 12 + (frame * 3 % 76), 80, 2);
-  }
-  g.fillStyle = '#e2edbc'; g.textAlign = 'left'; g.font = 'bold 14px "Pulse Serif", serif';
-  g.fillText(unknown ? 'SINAL DESCONHECIDO' : 'PILOTO', 104, 28);
-  g.font = '14px "Pulse Serif", serif';
-  let row = '', y = 53;
-  for (const word of words.split(' ')) {
-    const next = row ? row + ' ' + word : word;
-    if (g.measureText(next).width > 324) {
-      g.fillText(row, 104, y); y += 17; row = word;
-    } else row = next;
-  }
-  g.fillText(row, 104, y);
-  g.restore();
-}
+function drawRadio(){drawCodec(audio.currentTime);}
 
 function loop(now) {
   const elapsed = Math.max(0, (now - last) / 1000 || .016);
@@ -1360,7 +1283,7 @@ function loop(now) {
     if (death) { updateDeathWorld(dt); updateDeath(elapsed); }
     else { update(dt); updateRadio(); }
     draw();
-    if (!death) drawRadio();
+
   }
   requestAnimationFrame(loop);
 }

@@ -1,10 +1,10 @@
 'use strict';
 const phasePoints = [
   [0, 'FASE 1 · PORTADORA'], [32, 'FASE 2 · ASTEROIDES'],
-  [64, 'FASE 3 · INTERFERÊNCIA'], [96, 'FASE 4 · RESSONÂNCIA'],
+  [64, 'FASE 3 · INTERFERÊNCIA'], [71, 'COMUNICAÇÃO · CONEXÃO'], [72, 'CODEC · PILOTO'], [82, 'CODEC · SINAL DESCONHECIDO'], [94, 'CODEC · PILOTO'], [96, 'FASE 4 · RESSONÂNCIA'], [100, 'CODEC · AVISO'], [109.4, 'COMUNICAÇÃO · ENCERRAMENTO'],
   [112, 'CENTOPEIAS'], [128, 'FASE 5 · HIPERESPAÇO'],
   [160, 'ENTRADA DA SINGULARIDADE'], [167, 'DROP · SERAFIM'],
-  [175, 'COMBATE · SERAFIM'], [210, 'TRANSFORMAÇÃO · SERAFIM'], [225, 'ASCENSÃO EM CURSO'], [240, 'SERAFIM ASCENDIDO'], [240.39, 'TESTE · COROA DE PENAS'], [253.19, 'TESTE · JULGAMENTO DUPLO'], [265.99, 'TESTE · RELICÁRIOS EM ÓRBITA'], [278.79, 'TESTE · PULSO DA ASCENSÃO'], [291.59, 'COROA · SEGUNDA ONDA'], [304, 'FIM DA SINGULARIDADE']
+  [175, 'COMBATE · SERAFIM'], [210, 'TRANSFORMAÇÃO · SERAFIM'], [225, 'ASCENSÃO EM CURSO'], [240, 'SERAFIM ASCENDIDO'], [240.39, 'TESTE · COROA DE PENAS'], [246.79, 'TESTE · JULGAMENTO DUPLO'], [253.19, 'TESTE · RELICÁRIOS EM ÓRBITA'], [259.59, 'TESTE · PULSO DA ASCENSÃO'], [265.99, 'COMBINAÇÕES · PRESSÃO 3×'], [304, 'FIM DA SINGULARIDADE']
 ];
 for (let time = 320; time < 933; time += 32) {
   phasePoints.push([time, 'SETOR ' + (1 + Math.floor(time / 32))]);
@@ -58,6 +58,7 @@ async function jumpToPhase(target) {
     started = true;
     $('clock').textContent = fmt(destination) + ' / ' + fmt(audio.duration);
     $('progress').style.width = destination / audio.duration * 100 + '%';
+    updateRadio();
     draw();
     if (resume) {
       await audio.play();
